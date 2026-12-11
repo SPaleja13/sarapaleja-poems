@@ -129,15 +129,18 @@ const PAGES = {
 
 function home() {
   const main POEMS.filter(p => p.group === "human"),POEMS.filter(p => p.group === "main"), perry = POEMS.filter(p => p.group === "perry");
-  return `<div class="cover"><h1>Sara Paleja</h1><p>Poems</p></div>
-    <div class="list">
-    <h2>The Human Experience</h2>
-      <ol>${human.map((p, i) => li(p, i + 1)).join("")}</ol>
-  
-      <h2>For Matthew Perry</h2>
-      <p class="dedication">${DEDICATION}</p>
-      <ol>${perry.map((p, i) => li(p, main.length + i + 1)).join("")}</ol>
-    </div>`;
+  return `<div class="cover">
+      <h1>Sara Paleja</h1>
+      <p>Poems</p>
+    </div> 
+    <div class="list"> 
+      <h2>The Human Experience</h2>
+      <ol>${human.map((p, i) => li(p, i + 1)).join("")}</ol> 
+      
+      <h2>For Matthew Perry</h2> 
+      <p class="dedication">${DEDICATION}</p> 
+      <ol>${perry.map((p, i) => li(p, human.length + i + 1)).join("")}</ol> 
+    </div>`; 
 }
 
 function poem(p) {
