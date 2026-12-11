@@ -128,7 +128,8 @@ const PAGES = {
 };
 
 function home() {
-  const main POEMS.filter(p => p.group === "human"),POEMS.filter(p => p.group === "main"), perry = POEMS.filter(p => p.group === "perry");
+  const human = POEMS.filter(p => p.group === "human"),
+        perry = POEMS.filter(p => p.group === "perry");
   return `<div class="cover">
       <h1>Sara Paleja</h1>
       <p>Poems</p>
