@@ -65,7 +65,14 @@ main { max-width: 56rem; margin: 0 auto; padding-block: 11vh 16vh; min-height: 6
 .list .n { font-family: var(--display); font-size: clamp(1.3rem, 3.4vw, 1.6rem); color: var(--quiet); min-width: 1.1em; font-variant-numeric: tabular-nums; }
 .list .dedication { margin: 0 0 28px; color: var(--quiet); font-size: 1.05rem; line-height: 1.7; }
 .list a { font-family: var(--display); font-size: clamp(1.3rem, 3.4vw, 1.6rem); line-height: 1.3; }
-.list h2 { margin: 64px 0 18px; font-weight: 400; font-style: italic; font-size: 1.05rem; color: var(--quiet); }
+.list h2 {
+  margin: 64px 0 18px;
+  font-weight: 600; /* Increased weight so headers pop more */
+  font-style: italic;
+  font-size: 1.2rem; /* Slightly larger on mobile */
+  color: var(--ink); /* Changed from --quiet to --ink for stronger contrast */
+  letter-spacing: 0.02em;
+}
 
 /* Poem */
 .leaf { width: fit-content; max-width: 100%; margin: 0 auto; }
