@@ -66,14 +66,14 @@ main { max-width: 56rem; margin: 0 auto; padding-block: 11vh 16vh; min-height: 6
 .list .dedication { margin: 0 0 28px; color: var(--quiet); font-size: 1.05rem; line-height: 1.7; }
 .list a { font-family: var(--display); font-size: clamp(1.3rem, 3.4vw, 1.6rem); line-height: 1.3; }
 .list h2 {
-  margin: 64px 0 18px;
-  font-weight: 600; /* Increased weight so headers pop more */
+  margin: 64px 0 16px;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 400;
   font-style: italic;
-  font-size: 1.2rem; /* Slightly larger on mobile */
-  color: var(--ink); /* Changed from --quiet to --ink for stronger contrast */
-  letter-spacing: 0.02em;
+  color: var(--ink);
+  letter-spacing: 0.01em;
 }
-
 /* Poem */
 .leaf { width: fit-content; max-width: 100%; margin: 0 auto; }
 .leaf .for { margin: 0 0 8px; font-style: italic; color: var(--quiet); font-size: 1.05rem; }
@@ -135,9 +135,10 @@ const PAGES = {
 };
 
 function home() {
-  const human = POEMS.filter(p => p.group === "human"),
-        perry = POEMS.filter(p => p.group === "perry");
-  return `<div class="cover">
+  const human = POEMS.filter(p => p.group === "human"), 
+        perry = POEMS.filter(p => p.group === "perry"); 
+  return `
+    <div class="cover">
       <h1>Sara Paleja</h1>
       <p>Poems</p>
     </div> 
@@ -146,8 +147,8 @@ function home() {
       <ol>${human.map((p, i) => li(p, i + 1)).join("")}</ol> 
       
       <h2>For Matthew Perry</h2> 
-      <p class="dedication">${DEDICATION}</p> 
       <ol>${perry.map((p, i) => li(p, human.length + i + 1)).join("")}</ol> 
+      <p class="dedication">${DEDICATION}</p> 
     </div>`; 
 }
 
